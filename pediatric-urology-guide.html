@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pediatric Urology Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2b3c;
+    --navy-light: #163a50;
+    --teal: #2a9d8f;
+    --teal-light: #40b4a6;
+    --teal-pale: #e8f6f4;
+    --sand: #f5f0e8;
+    --sand-dark: #e8dfd2;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --text-light: #4a4a5a;
+    --text-muted: #7a7a8a;
+    --warning: #e76f51;
+    --warning-bg: #fef3f0;
+    --info: #264653;
+    --info-bg: #e8f0f3;
+    --accent-gold: #d4a853;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(15,43,60,0.08);
+    --shadow-lg: 0 8px 32px rgba(15,43,60,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+  /* Header */
+  .site-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(15,43,60,0.25);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--teal);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+  .header-text p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+  }
+  .header-search {
+    position: relative;
+    width: 280px;
+    flex-shrink: 0;
+  }
+  .header-search input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .header-search input::placeholder { color: rgba(255,255,255,0.4); }
+  .header-search input:focus {
+    border-color: var(--teal);
+    background: rgba(255,255,255,0.12);
+  }
+  .header-search svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* Layout */
+  .app-layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    min-height: calc(100vh - 80px);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: var(--white);
+    border-right: 1px solid var(--sand-dark);
+    padding: 20px 0;
+    position: sticky;
+    top: 80px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    padding: 8px 24px 12px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 24px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-light);
+  }
+  .nav-item:hover {
+    background: var(--teal-pale);
+    color: var(--teal);
+  }
+  .nav-item.active {
+    background: var(--teal-pale);
+    border-left-color: var(--teal);
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .nav-item .nav-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    background: var(--sand);
+    transition: all 0.15s;
+  }
+  .nav-item.active .nav-icon,
+  .nav-item:hover .nav-icon {
+    background: var(--teal);
+    color: white;
+  }
+  .nav-divider {
+    height: 1px;
+    background: var(--sand-dark);
+    margin: 12px 24px;
+  }
+
+  /* Main Content */
+  .main-content {
+    flex: 1;
+    padding: 32px 40px 60px;
+    min-width: 0;
+  }
+
+  /* Procedure Cards */
+  .procedure-header {
+    margin-bottom: 28px;
+  }
+  .procedure-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+  }
+  .tag-outpatient { background: #e0f2e9; color: #1b7a4a; }
+  .tag-inpatient { background: #e0e8f2; color: #1b4a7a; }
+  .tag-reference { background: #f2e8e0; color: #7a4a1b; }
+
+  .procedure-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .procedure-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* Section Cards */
+  .section-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+  }
+  .section-card:hover { box-shadow: var(--shadow-lg); }
+
+  .section-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-card h3 .icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .section-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .section-card ul li {
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.65;
+  }
+  .section-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.5;
+  }
+  .section-card ul li strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Dose highlight */
+  .dose {
+    display: inline;
+    background: var(--teal-pale);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Note callout */
+  .callout {
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-top: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .callout-warning {
+    background: var(--warning-bg);
+    border-left: 3px solid var(--warning);
+    color: #5a2a1a;
+  }
+  .callout-info {
+    background: var(--info-bg);
+    border-left: 3px solid var(--teal);
+    color: var(--info);
+  }
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Numbered steps */
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li {
+    counter-increment: step;
+    padding: 8px 0 8px 40px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text-light);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Med table */
+  .med-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13.5px;
+    margin-top: 8px;
+  }
+  .med-table thead th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .med-table thead th:first-child { border-radius: 8px 0 0 0; }
+  .med-table thead th:last-child { border-radius: 0 8px 0 0; }
+  .med-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--sand);
+    color: var(--text-light);
+    vertical-align: top;
+  }
+  .med-table tbody tr:last-child td { border-bottom: none; }
+  .med-table tbody tr:hover td { background: var(--teal-pale); }
+
+  /* Two column grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--sand-dark);
+    margin-top: 40px;
+  }
+
+  /* Mobile */
+  .mobile-nav-toggle {
+    display: none;
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar {
+      position: fixed;
+      left: -300px;
+      top: 0;
+      height: 100vh;
+      z-index: 200;
+      transition: left 0.3s;
+      padding-top: 80px;
+    }
+    .sidebar.open { left: 0; box-shadow: var(--shadow-lg); }
+    .mobile-nav-toggle { display: flex; align-items: center; gap: 6px; }
+    .main-content { padding: 24px 20px 40px; }
+    .header-search { width: 100%; order: 3; }
+    .procedure-title { font-size: 26px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 199;
+    }
+    .overlay.open { display: block; }
+  }
+
+  /* Print */
+  @media print {
+    .sidebar, .site-header, .mobile-nav-toggle { display: none; }
+    .main-content { padding: 0; }
+    .section-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeUp 0.35s ease-out both; }
+  .fade-in:nth-child(2) { animation-delay: 0.05s; }
+  .fade-in:nth-child(3) { animation-delay: 0.1s; }
+  .fade-in:nth-child(4) { animation-delay: 0.15s; }
+  .fade-in:nth-child(5) { animation-delay: 0.2s; }
+  .fade-in:nth-child(6) { animation-delay: 0.25s; }
+  .fade-in:nth-child(7) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <button class="mobile-nav-toggle" onclick="toggleSidebar()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg>
+        Menu
+      </button>
+      <div class="header-icon">🏥</div>
+      <div class="header-text">
+        <h1>Pediatric Urology Guide</h1>
+        <p>Discharge &amp; Medication Reference</p>
+      </div>
+    </div>
+    <div class="header-search">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <input type="text" id="searchInput" placeholder="Search procedures, meds…" oninput="handleSearch(this.value)" />
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app-layout">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-label">Outpatient Procedures</div>
+    <div class="nav-item active" onclick="showSection('circumcision')">
+      <span class="nav-icon">✂️</span> Circumcision
+    </div>
+    <div class="nav-item" onclick="showSection('chordee')">
+      <span class="nav-icon">🩹</span> Chordee Repair
+    </div>
+    <div class="nav-item" onclick="showSection('hernia')">
+      <span class="nav-icon">🔗</span> Inguinal Hernia
+    </div>
+    <div class="nav-item" onclick="showSection('orchiopexy')">
+      <span class="nav-icon">🔬</span> Orchiopexy
+    </div>
+    <div class="nav-item" onclick="showSection('hypospadias')">
+      <span class="nav-icon">💉</span> Hypospadias Repair
+    </div>
+    <div class="nav-divider"></div>
+    <div class="sidebar-label">Inpatient Procedures</div>
+    <div class="nav-item" onclick="showSection('pyeloplasty')">
+      <span class="nav-icon">🤖</span> Robotic Pyeloplasty
+    </div>
+    <div class="nav-item" onclick="showSection('reimplant')">
+      <span class="nav-icon">🔧</span> Ureteral Reimplant
+    </div>
+    <div class="nav-item" onclick="showSection('open-pyeloplasty')">
+      <span class="nav-icon">📋</span> Open Pyeloplasty
+    </div>
+    <div class="nav-divider"></div>
+    <div class="sidebar-label">Reference</div>
+    <div class="nav-item" onclick="showSection('medications')">
+      <span class="nav-icon">💊</span> Medication Guide
+    </div>
+  </nav>
+
+  <main class="main-content" id="mainContent">
+    <!-- Content injected by JS -->
+  </main>
+</div>
+
+<script>
+const sections = {
+
+// ===== CIRCUMCISION =====
+circumcision: {
+  title: "Circumcision",
+  subtitle: "Outpatient procedure — follow-up in 2 weeks",
+  tag: "outpatient",
+  cards: [
+    { icon: "🛁", iconBg: "#e0f2f1", title: "Bathing", items: [
+      "Your child may bathe or shower <strong>2 days after surgery</strong>",
+      "Use warm water and gentle soap",
+      "Pat the area dry gently"
+    ]},
+    { icon: "🩹", iconBg: "#fce4ec", title: "Dressing Care", items: [
+      'The "Gitlin gauze" (Kling dressing wrapped around the penis) can come off in the PACU before discharge',
+      "Let the dressing come off naturally during bathing or diaper changes",
+      "Do not forcefully remove the dressing"
+    ]},
+    { icon: "🧴", iconBg: "#e8f5e9", title: "Wound Care", items: [
+      "Apply <strong>bacitracin ointment</strong> to the penis 3 times daily for 2–3 days",
+      "After 2–3 days, switch to <strong>Vaseline (petroleum jelly)</strong> 3 times daily for 4 weeks",
+      "Apply ointment with each diaper change to prevent sticking"
+    ], callout: { type: "info", text: "Dr. Gitlin only uses Vaseline (petrolatum), not bacitracin." }},
+    { icon: "💊", iconBg: "#e3f2fd", title: "Pain Management", items: [
+      "<strong>Tylenol (acetaminophen)</strong> for routine pain — <span class='dose'>10–15 mg/kg/dose q6h PRN</span>",
+      "<strong>Motrin (ibuprofen)</strong> for increased pain (if &gt;6 months old) — <span class='dose'>5–10 mg/kg/dose q6–8h PRN</span>"
+    ]},
+    { icon: "🚫", iconBg: "#fff3e0", title: "Activity Restrictions", items: [
+      "No straddle toys (riding toys, bicycles) for <strong>2 weeks</strong>",
+      "No physical activity, gym, or rough play for <strong>2 weeks</strong>",
+      "Limit running and jumping"
+    ]},
+    { icon: "👁️", iconBg: "#f3e5f5", title: "What to Expect", items: [
+      "Small spots of blood from the penis are normal",
+      "Mild swelling and bruising are expected",
+      "The penis may appear red or have a yellow coating (this is normal healing)"
+    ]},
+    { icon: "📅", iconBg: "#e0f7fa", title: "Follow-Up", items: [
+      "Schedule appointment in <strong>2 weeks</strong>",
+      "Dr. Horowitz's patients follow up in <strong>6 weeks</strong>"
+    ]}
+  ]
+},
+
+// ===== CHORDEE =====
+chordee: {
+  title: "Chordee Repair",
+  subtitle: "Outpatient procedure — follow-up in 2 weeks",
+  tag: "outpatient",
+  cards: [
+    { icon: "🛁", iconBg: "#e0f2f1", title: "Bathing", items: [
+      "Your child may bathe or shower <strong>2 days after surgery</strong>",
+      "Use warm water and gentle soap",
+      "Pat the area dry gently"
+    ]},
+    { icon: "🩹", iconBg: "#fce4ec", title: "Dressing Care", items: [
+      'The "Gitlin gauze" (Kling dressing wrapped around the penis) can come off in the PACU before discharge',
+      "Let the dressing come off naturally during bathing or diaper changes",
+      "Do not forcefully remove the dressing"
+    ]},
+    { icon: "🧴", iconBg: "#e8f5e9", title: "Wound Care", items: [
+      "Apply <strong>bacitracin ointment</strong> to the penis 3 times daily for 2–3 days",
+      "After 2–3 days, switch to <strong>Vaseline (petroleum jelly)</strong> 3 times daily for 4 weeks",
+      "Apply ointment with each diaper change to prevent sticking"
+    ], callout: { type: "info", text: "Dr. Gitlin only uses Vaseline (petrolatum), not bacitracin." }},
+    { icon: "💊", iconBg: "#e3f2fd", title: "Pain Management", items: [
+      "<strong>Tylenol (acetaminophen)</strong> for routine pain — <span class='dose'>10–15 mg/kg/dose q6h PRN</span>",
+      "<strong>Motrin (ibuprofen)</strong> for increased pain (if &gt;6 months old) — <span class='dose'>5–10 mg/kg/dose q6–8h PRN</span>"
+    ]},
+    { icon: "🚫", iconBg: "#fff3e0", title: "Activity Restrictions", items: [
+      "No straddle toys (riding toys, bicycles) for <strong>2 weeks</strong>",
+      "No physical activity, gym, or rough play for <strong>2 weeks</strong>",
+      "Limit running and jumping"
+    ]},
+    { icon: "👁️", iconBg: "#f3e5f5", title: "What to Expect", items: [
+      "Small spots of blood from the penis are normal",
+      "Mild swelling and bruising are expected",
+      "The penis may appear red initially"
+    ]},
+    { icon: "📅", iconBg: "#e0f7fa", title: "Follow-Up", items: [
+      "Schedule appointment in <strong>2 weeks</strong>",
+      "Dr. Horowitz's patients follow up in <strong>6 weeks</strong>"
+    ]}
+  ]
+},
+
+// ===== HERNIA =====
+hernia: {
+  title: "Inguinal Hernia Repair",
+  subtitle: "Outpatient procedure — follow-up in 2 weeks",
+  tag: "outpatient",
+  cards: [
+    { icon: "🛁", iconBg: "#e0f2f1", title: "Bathing", items: [
+      "Your child may bathe or shower <strong>2 days after surgery</strong>",
+      "Use warm water and gentle soap",
+      "Pat the area dry gently"
+    ]},
+    { icon: "🩹", iconBg: "#fce4ec", title: "Dressing Care", items: [
+      "Let the dressing come off naturally during bathing or diaper changes",
+      "Do not forcefully remove the dressing"
+    ]},
+    { icon: "💊", iconBg: "#e3f2fd", title: "Pain Management", items: [
+      "<strong>Tylenol (acetaminophen)</strong> for routine pain — <span class='dose'>10–15 mg/kg/dose q6h PRN</span>",
+      "<strong>Motrin (ibuprofen)</strong> for increased pain (if &gt;6 months old) — <span class='dose'>5–10 mg/kg/dose q6–8h PRN</span>"
+    ]},
+    { icon: "🚫", iconBg: "#fff3e0", title: "Activity Restrictions", items: [
+      "No straddle toys (riding toys, bicycles) for <strong>2 weeks</strong>",
+      "No physical activity, gym, or rough play for <strong>2 weeks</strong>",
+      "Limit running and jumping"
+    ]},
+    { icon: "👁️", iconBg: "#f3e5f5", title: "What to Expect", items: [
+      "Mild swelling and bruising are expected"
+    ]},
+    { icon: "📅", iconBg: "#e0f7fa", title: "Follow-Up", items: [
+      "Schedule appointment in <strong>2 weeks</strong>",
+      "Dr. Horowitz's patients follow up in <strong>6 weeks</strong>"
+    ]}
+  ]
+},
+
+// ===== ORCHIOPEXY =====
+orchiopexy: {
+  title: "Orchiopexy",
+  subtitle: "Outpatient procedure — two incision sites",
+  tag: "outpatient",
+  cards: [
+    { icon: "📍", iconBg: "#fce4ec", title: "Incision Sites", items: [
+      "There are <strong>two incisions</strong>: one on the scrotum and one near the groin"
+    ]},
+    { icon: "🛁", iconBg: "#e0f2f1", title: "Bathing", items: [
+      "Your child may bathe or shower <strong>2 days after surgery</strong>",
+      "Use warm water and gentle soap",
+      "Pat the area dry gently"
+    ]},
+    { icon: "🩹", iconBg: "#fce4ec", title: "Dressing Care", items: [
+      "Let the dressing come off naturally during bathing or diaper changes",
+      "Do not forcefully remove the dressing"
+    ]},
+    { icon: "🧴", iconBg: "#e8f5e9", title: "Wound Care", items: [
+      "Do <strong>not</strong> remove glue from the scrotum — let it fall off naturally"
+    ]},
+    { icon: "💊", iconBg: "#e3f2fd", title: "Pain Management", items: [
+      "<strong>Tylenol (acetaminophen)</strong> for routine pain — <span class='dose'>10–15 mg/kg/dose q6h PRN</span>",
+      "<strong>Motrin (ibuprofen)</strong> for increased pain (if &gt;6 months old) — <span class='dose'>5–10 mg/kg/dose q6–8h PRN</span>"
+    ]},
+    { icon: "🚫", iconBg: "#fff3e0", title: "Activity Restrictions", items: [
+      "No straddle toys (riding toys, bicycles) for <strong>2 weeks</strong>",
+      "No physical activity, gym, or rough play for <strong>2 weeks</strong>",
+      "Limit running and jumping"
+    ]},
+    { icon: "📅", iconBg: "#e0f7fa", title: "Follow-Up", items: [
+      "Schedule appointment in <strong>2 weeks</strong>",
+      "Dr. Horowitz's patients follow up in <strong>6 weeks</strong>"
+    ]}
+  ]
+},
+
+// ===== HYPOSPADIAS =====
+hypospadias: {
+  title: "Hypospadias Repair",
+  subtitle: "Outpatient — catheter in place post-op, close follow-up",
+  tag: "outpatient",
+  cards: [
+    { icon: "💊", iconBg: "#e3f2fd", title: "Medications", items: [
+      "<strong>Daily antibiotic</strong> for prophylaxis while catheter is in place — most likely <strong>Keflex (cephalexin)</strong> <span class='dose'>10 mg/kg once daily</span>",
+      "<strong>Tylenol (acetaminophen)</strong> for routine pain — <span class='dose'>10–15 mg/kg/dose q6h PRN</span>",
+      "<strong>Motrin (ibuprofen)</strong> for increased pain (if &gt;6 months old) — <span class='dose'>5–10 mg/kg/dose q6–8h PRN</span>",
+      "<strong>Ditropan (oxybutynin)</strong> for bladder spasms while catheter in place — <span class='dose'>0.2 mg/kg up to 3 times daily PRN</span>"
+    ]},
+    { icon: "🛁", iconBg: "#e0f2f1", title: "Bathing", items: [
+      "Your child may bathe or shower <strong>4 days after surgery</strong>",
+      "Use warm water and gentle soap",
+      "Pat the area dry gently"
+    ]},
+    { icon: "🩹", iconBg: "#fce4ec", title: "Dressing Care", items: [
+      'There may be a "Gitlin gauze" (Kling dressing); let it fall off naturally',
+      "Let all dressings fall off naturally — do not forcefully remove",
+      "There are 2–3 sutures holding the catheter in place; it may move in/out slightly"
+    ], callout: { type: "warning", text: "If the catheter that is sutured into place falls out, call the office immediately." }},
+    { icon: "🧴", iconBg: "#e8f5e9", title: "Wound Care", items: [
+      "<strong>Catheter only (no suprapubic tube)</strong>: Do NOT apply bacitracin or Vaseline — it can clog the catheter",
+      "<strong>Suprapubic tube AND catheter</strong>: You may apply bacitracin for 2–3 days, then switch to Vaseline"
+    ]},
+    { icon: "🔧", iconBg: "#fff3e0", title: "Catheter / Suprapubic Tube Care", items: [
+      "If a suprapubic tube is in place, ensure the catheter is draining properly",
+      "Monitor for kinks or blockages in the tubing",
+      "Keep the drainage bag below the level of the bladder"
+    ]},
+    { icon: "🚫", iconBg: "#fff3e0", title: "Activity Restrictions", items: [
+      "No straddle toys (riding toys, bicycles) for <strong>2 weeks</strong>",
+      "No physical activity, gym, or rough play for <strong>2 weeks</strong>",
+      "Limit running and jumping"
+    ]},
+    { icon: "📅", iconBg: "#e0f7fa", title: "Follow-Up", items: [
+      "Follow-up timing may vary",
+      "Patient should have an appointment in <strong>2 weeks</strong>, but possibly sooner depending on surgeon instructions"
+    ]}
+  ]
+},
+
+// ===== ROBOTIC PYELOPLASTY =====
+pyeloplasty: {
+  title: "Robotic-Assisted Pyeloplasty",
+  subtitle: "Inpatient — at least overnight stay, catheter removal POD 1",
+  tag: "inpatient",
+  cards: [
+    { icon: "🏥", iconBg: "#e3f2fd", title: "Inpatient Management", items: [
+      "Patient will remain in the hospital <strong>at least overnight</strong>",
+      "Sign out patient to the pediatric team (Pediatric Resident Room: <strong>516-663-4860</strong>)",
+      "Patient will have a catheter in place — removed in the morning if recovering well",
+      "Can go home <strong>POD 1</strong> if they pass TOV, feel well, and no issues"
+    ]},
+    { icon: "🍽️", iconBg: "#e8f5e9", title: "Diet", items: [
+      "Start patient on <strong>clear liquids</strong>",
+      "Advance diet as tolerated"
+    ]},
+    { icon: "💧", iconBg: "#e0f7fa", title: "IV Fluids", items: [
+      "Maintenance IV fluids (usually D5NS, defer to pediatric team)",
+      '<strong>"4-2-1" Rule:</strong> 4 mL/kg/hr for first 10 kg, 2 mL/kg/hr for next 10 kg, 1 mL/kg/hr for each kg thereafter'
+    ]},
+    { icon: "💊", iconBg: "#e3f2fd", title: "Inpatient Medications (Standing Orders)", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Type</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tylenol</strong> (acetaminophen)</td><td>Standing</td><td><span class="dose">10–15 mg/kg/dose q6h</span></td></tr>
+          <tr><td><strong>Ancef</strong> (cefazolin)</td><td>Standing</td><td><span class="dose">25 mg/kg q8h</span></td></tr>
+          <tr><td><strong>Toradol</strong> (ketorolac)</td><td>Standing</td><td><span class="dose">0.5 mg/kg/dose q6–8h</span> (max 30 mg)</td></tr>
+          <tr><td><strong>Ditropan</strong> (oxybutynin)</td><td>Standing</td><td><span class="dose">0.2 mg/kg/dose q8h</span> (max 5 mg)</td></tr>
+          <tr><td><strong>Morphine</strong></td><td>PRN</td><td>
+            Infant &lt;6mo: <span class="dose">0.025–0.03 mg/kg q2–4h</span><br>
+            Child &lt;50kg: <span class="dose">0.05–0.2 mg/kg q2–4h</span><br>
+            Child &gt;50kg: <span class="dose">2–5 mg q2–4h</span>
+          </td></tr>
+        </tbody>
+      </table>
+    `},
+    { icon: "🔧", iconBg: "#fff3e0", title: "Catheter Removal (POD 1 — Dr. Fine Method)", steps: [
+      "Take balloon down",
+      "Lube the meatus",
+      "Slide catheter in",
+      "Spin/twist catheter",
+      "Slowly pull out catheter",
+      "If you feel resistance, stop"
+    ]},
+    { icon: "📤", iconBg: "#f3e5f5", title: "Discharge Medications", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Keflex</strong> (cephalexin)</td><td><span class="dose">10 mg/kg once daily</span> (prophylaxis)</td></tr>
+          <tr><td><strong>Tylenol</strong> (acetaminophen)</td><td><span class="dose">10–15 mg/kg/dose q6h PRN</span></td></tr>
+          <tr><td><strong>Motrin</strong> (ibuprofen)</td><td><span class="dose">5–10 mg/kg/dose q6–8h PRN</span></td></tr>
+          <tr><td><strong>Ditropan</strong> (oxybutynin)</td><td><span class="dose">0.2 mg/kg up to 3× daily PRN</span></td></tr>
+        </tbody>
+      </table>
+    `}
+  ]
+},
+
+// ===== URETERAL REIMPLANT =====
+reimplant: {
+  title: "Ureteral Reimplant",
+  subtitle: "Inpatient — 2-night stay, catheter removal POD 2",
+  tag: "inpatient",
+  cards: [
+    { icon: "🏥", iconBg: "#e3f2fd", title: "Inpatient Management", items: [
+      "Patient will remain in the hospital for <strong>2 nights</strong>",
+      "Sign out patient to the pediatric team (Pediatric Resident Room: <strong>516-663-4860</strong>)",
+      "Patient will have a catheter in place — removed on <strong>POD 2</strong> if recovering well",
+      "Can go home <strong>POD 2</strong> if they pass TOV, feel well, and no issues"
+    ]},
+    { icon: "🍽️", iconBg: "#e8f5e9", title: "Diet", items: [
+      "Start patient on <strong>clear liquids</strong>",
+      "Advance diet as tolerated"
+    ]},
+    { icon: "💧", iconBg: "#e0f7fa", title: "IV Fluids", items: [
+      "Maintenance IV fluids (usually D5NS, defer to pediatric team)",
+      '<strong>"4-2-1" Rule:</strong> 4 mL/kg/hr for first 10 kg, 2 mL/kg/hr for next 10 kg, 1 mL/kg/hr for each kg thereafter'
+    ]},
+    { icon: "💊", iconBg: "#e3f2fd", title: "Inpatient Medications (Standing Orders)", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Type</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tylenol</strong> (acetaminophen)</td><td>Standing</td><td><span class="dose">10–15 mg/kg/dose q6h</span></td></tr>
+          <tr><td><strong>Ancef</strong> (cefazolin)</td><td>Standing</td><td><span class="dose">25 mg/kg q8h</span></td></tr>
+          <tr><td><strong>Toradol</strong> (ketorolac)</td><td>Standing</td><td><span class="dose">0.5 mg/kg/dose q6–8h</span> (max 30 mg)</td></tr>
+          <tr><td><strong>Ditropan</strong> (oxybutynin)</td><td>Standing</td><td><span class="dose">0.2 mg/kg/dose q8h</span> (max 5 mg)</td></tr>
+          <tr><td><strong>Morphine</strong></td><td>PRN</td><td>
+            Infant &lt;6mo: <span class="dose">0.025–0.03 mg/kg q2–4h</span><br>
+            Child &lt;50kg: <span class="dose">0.05–0.2 mg/kg q2–4h</span><br>
+            Child &gt;50kg: <span class="dose">2–5 mg q2–4h</span>
+          </td></tr>
+        </tbody>
+      </table>
+    `},
+    { icon: "🔧", iconBg: "#fff3e0", title: "Catheter Removal (POD 2 — Dr. Fine Method)", steps: [
+      "Take balloon down",
+      "Lube the meatus",
+      "Slide catheter in",
+      "Spin/twist catheter",
+      "Slowly pull out catheter",
+      "If you feel resistance, stop"
+    ]},
+    { icon: "📤", iconBg: "#f3e5f5", title: "Discharge Medications", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Keflex</strong> (cephalexin)</td><td><span class="dose">10 mg/kg once daily</span> (prophylaxis)</td></tr>
+          <tr><td><strong>Tylenol</strong> (acetaminophen)</td><td><span class="dose">10–15 mg/kg/dose q6h PRN</span></td></tr>
+          <tr><td><strong>Motrin</strong> (ibuprofen)</td><td><span class="dose">5–10 mg/kg/dose q6–8h PRN</span></td></tr>
+          <tr><td><strong>Ditropan</strong> (oxybutynin)</td><td><span class="dose">0.2 mg/kg up to 3× daily PRN</span></td></tr>
+        </tbody>
+      </table>
+    `}
+  ]
+},
+
+// ===== OPEN PYELOPLASTY =====
+'open-pyeloplasty': {
+  title: "Open Pyeloplasty",
+  subtitle: "Inpatient (Dr. Horowitz) — 2-night stay",
+  tag: "inpatient",
+  cards: [
+    { icon: "🏥", iconBg: "#e3f2fd", title: "Inpatient Management", items: [
+      "Patient will remain in the hospital for <strong>2 nights</strong>",
+      "Sign out patient to the pediatric team (Pediatric Resident Room: <strong>516-663-4860</strong>)",
+      "Patient will have a catheter in place"
+    ]},
+    { icon: "🍽️", iconBg: "#e8f5e9", title: "Diet", items: [
+      "<strong>POD 0:</strong> Start patient on clear liquids",
+      "<strong>POD 1:</strong> Advance diet to regular"
+    ]},
+    { icon: "💧", iconBg: "#e0f7fa", title: "IV Fluids", items: [
+      "Maintenance IV fluids (usually D5NS, defer to pediatric team)",
+      '<strong>"4-2-1" Rule:</strong> 4 mL/kg/hr for first 10 kg, 2 mL/kg/hr for next 10 kg, 1 mL/kg/hr for each kg thereafter'
+    ]},
+    { icon: "🔧", iconBg: "#fff3e0", title: "Catheter Removal (POD 1 — Dr. Fine Method)", steps: [
+      "Take balloon down",
+      "Lube the meatus",
+      "Slide catheter in",
+      "Spin/twist catheter",
+      "Slowly pull out catheter",
+      "If you feel resistance, stop"
+    ]},
+    { icon: "💊", iconBg: "#e3f2fd", title: "Inpatient Medications (Standing Orders)", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Type</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tylenol</strong> (acetaminophen)</td><td>Standing</td><td><span class="dose">10–15 mg/kg/dose q6h</span></td></tr>
+          <tr><td><strong>Ancef</strong> (cefazolin)</td><td>Standing</td><td><span class="dose">25 mg/kg q8h</span></td></tr>
+          <tr><td><strong>Morphine</strong></td><td>PRN</td><td>
+            Infant &lt;6mo: <span class="dose">0.025–0.03 mg/kg q2–4h</span><br>
+            Child &lt;50kg: <span class="dose">0.05–0.2 mg/kg q2–4h</span><br>
+            Child &gt;50kg: <span class="dose">2–5 mg q2–4h</span>
+          </td></tr>
+        </tbody>
+      </table>
+    `},
+    { icon: "✅", iconBg: "#e8f5e9", title: "Discharge Criteria", items: [
+      "<strong>POD 2:</strong> Patient can go home if they continue to do well"
+    ]},
+    { icon: "📤", iconBg: "#f3e5f5", title: "Discharge Medications", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Keflex</strong> (cephalexin)</td><td><span class="dose">10 mg/kg once daily</span> (prophylaxis)</td></tr>
+          <tr><td><strong>Tylenol</strong> (acetaminophen)</td><td><span class="dose">10–15 mg/kg/dose q6h PRN</span></td></tr>
+          <tr><td><strong>Motrin</strong> (ibuprofen)</td><td><span class="dose">5–10 mg/kg/dose q6–8h PRN</span></td></tr>
+        </tbody>
+      </table>
+    `}
+  ]
+},
+
+// ===== MEDICATIONS =====
+medications: {
+  title: "Medication Information",
+  subtitle: "Pediatric urology dosing reference",
+  tag: "reference",
+  cards: [
+    { icon: "💉", iconBg: "#e3f2fd", title: "Antibiotics", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Route</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cefazolin (Ancef)</strong></td><td>IV</td><td><span class="dose">25 mg/kg q8h</span></td></tr>
+          <tr><td><strong>Cephalexin (Keflex)</strong></td><td>Oral</td><td>
+            Treatment: <span class="dose">10 mg/kg/dose q8h</span><br>
+            Prophylaxis: <span class="dose">10 mg/kg/dose once daily</span><br>
+            Suspension: 250 mg/5 mL
+          </td></tr>
+          <tr><td><strong>Bactrim</strong> (SMX-TMP)</td><td>Oral</td><td>
+            Treatment (2–24 mo): <span class="dose">3–6 mg TMP/kg q12h × 7–14 days</span><br>
+            Treatment (&gt;24 mo): <span class="dose">4 mg TMP/kg q12h × 3 days</span> (max 160 mg TMP)<br>
+            Prophylaxis: <span class="dose">2 mg TMP/kg once daily</span> (avoid &lt;2 months)<br>
+            Suspension: 40 mg TMP/5 mL
+          </td></tr>
+          <tr><td><strong>Piperacillin/Tazobactam (Zosyn)</strong></td><td>IV</td><td>
+            Treatment: <span class="dose">100 mg/kg piperacillin q8h</span><br>
+            Prophylaxis (2–9 mo): <span class="dose">80 mg pip/kg</span> within 60 min pre-incision<br>
+            Prophylaxis (&gt;9 mo, ≤40 kg): <span class="dose">100 mg pip/kg</span> within 60 min pre-incision
+          </td></tr>
+        </tbody>
+      </table>
+    `},
+    { icon: "💊", iconBg: "#f3e5f5", title: "Pain Medications", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Route</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tylenol</strong> (acetaminophen)</td><td>Oral/IV</td><td><span class="dose">10–15 mg/kg/dose q6h PRN</span></td></tr>
+          <tr><td><strong>Motrin</strong> (ibuprofen)</td><td>Oral</td><td><span class="dose">5–10 mg/kg/dose q6–8h PRN</span> (if &gt;6 months)</td></tr>
+          <tr><td><strong>Toradol</strong> (ketorolac)</td><td>IV</td><td><span class="dose">0.5 mg/kg/dose q6–8h</span> (max single dose: 30 mg)</td></tr>
+          <tr><td><strong>Morphine</strong></td><td>IV</td><td>
+            Infant &lt;6mo: <span class="dose">0.025–0.03 mg/kg q2–4h PRN</span><br>
+            Child &lt;50kg: <span class="dose">0.05–0.2 mg/kg q2–4h PRN</span><br>
+            Child &gt;50kg: <span class="dose">2–5 mg q2–4h PRN</span>
+          </td></tr>
+        </tbody>
+      </table>
+    `},
+    { icon: "🔄", iconBg: "#fff3e0", title: "Antispasmodic", custom: `
+      <table class="med-table">
+        <thead><tr><th>Medication</th><th>Route</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ditropan</strong> (oxybutynin)</td><td>Oral</td><td>
+            <span class="dose">0.2 mg/kg/dose up to 3× daily PRN</span><br>
+            Max dose: 5 mg<br>
+            Used for bladder spasms while catheter is in place
+          </td></tr>
+        </tbody>
+      </table>
+    `}
+  ]
+}
+
+}; // end sections
+
+// ===== RENDERING =====
+let currentSection = 'circumcision';
+
+function renderSection(key) {
+  const s = sections[key];
+  if (!s) return '';
+  const tagClass = s.tag === 'outpatient' ? 'tag-outpatient' : s.tag === 'inpatient' ? 'tag-inpatient' : 'tag-reference';
+  const tagLabel = s.tag === 'outpatient' ? '● Outpatient' : s.tag === 'inpatient' ? '● Inpatient' : '● Reference';
+
+  let html = `
+    <div class="procedure-header fade-in">
+      <div class="procedure-tag ${tagClass}">${tagLabel}</div>
+      <h2 class="procedure-title">${s.title}</h2>
+      <p class="procedure-subtitle">${s.subtitle}</p>
+    </div>
+  `;
+
+  s.cards.forEach((card, i) => {
+    html += `<div class="section-card fade-in">`;
+    html += `<h3><span class="icon" style="background:${card.iconBg}">${card.icon}</span> ${card.title}</h3>`;
+
+    if (card.items) {
+      html += '<ul>';
+      card.items.forEach(item => {
+        html += `<li>${item}</li>`;
+      });
+      html += '</ul>';
+    }
+
+    if (card.steps) {
+      html += '<ol class="steps">';
+      card.steps.forEach(step => {
+        html += `<li>${step}</li>`;
+      });
+      html += '</ol>';
+    }
+
+    if (card.custom) {
+      html += card.custom;
+    }
+
+    if (card.callout) {
+      const ctype = card.callout.type === 'warning' ? 'callout-warning' : 'callout-info';
+      const cicon = card.callout.type === 'warning' ? '⚠️' : 'ℹ️';
+      html += `<div class="callout ${ctype}"><span class="callout-icon">${cicon}</span> ${card.callout.text}</div>`;
+    }
+
+    html += '</div>';
+  });
+
+  html += `<div class="site-footer fade-in">Pediatric Urology Discharge & Medication Reference · For clinical staff use</div>`;
+  return html;
+}
+
+function showSection(key) {
+  currentSection = key;
+  document.getElementById('mainContent').innerHTML = renderSection(key);
+
+  // Update active nav
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => {
+    if (el.getAttribute('onclick') && el.getAttribute('onclick').includes(`'${key}'`)) {
+      el.classList.add('active');
+    }
+  });
+
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+function handleSearch(query) {
+  query = query.toLowerCase().trim();
+  if (!query) {
+    showSection(currentSection);
+    return;
+  }
+
+  let results = [];
+  for (const [key, s] of Object.entries(sections)) {
+    const text = JSON.stringify(s).toLowerCase();
+    if (text.includes(query)) {
+      results.push(key);
+    }
+  }
+
+  if (results.length === 1) {
+    showSection(results[0]);
+  } else if (results.length > 1) {
+    let html = `<div class="procedure-header fade-in">
+      <h2 class="procedure-title">Search Results</h2>
+      <p class="procedure-subtitle">${results.length} sections match "${query}"</p>
+    </div>`;
+    results.forEach(key => {
+      const s = sections[key];
+      const tagClass = s.tag === 'outpatient' ? 'tag-outpatient' : s.tag === 'inpatient' ? 'tag-inpatient' : 'tag-reference';
+      html += `<div class="section-card fade-in" style="cursor:pointer" onclick="showSection('${key}')">
+        <h3>${s.title}</h3>
+        <span class="procedure-tag ${tagClass}" style="margin:0">${s.tag}</span>
+        <p style="color:var(--text-muted);font-size:14px;margin-top:6px">${s.subtitle}</p>
+      </div>`;
+    });
+    document.getElementById('mainContent').innerHTML = html;
+  } else {
+    document.getElementById('mainContent').innerHTML = `<div class="procedure-header fade-in">
+      <h2 class="procedure-title">No Results</h2>
+      <p class="procedure-subtitle">No sections match "${query}"</p>
+    </div>`;
+  }
+}
+
+// Initialize
+showSection('circumcision');
+</script>
+
+</body>
+</html>
